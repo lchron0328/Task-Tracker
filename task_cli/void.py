@@ -1,6 +1,5 @@
 import json, os
 import datetime as dt
-import argparse
 
 filePath = "task.json"
 datas = []

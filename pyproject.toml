@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "task-cli-app" 
+version = "0.1.0"
+description = "a simple cli tool about task tracker"
+readme = "README.md"
+requires-python = ">=3.7"
+dependencies = []
+
+[project.scripts]
+task-cli = "task_cli.main:main" 
+
+[tool.setuptools]
+packages = ["task_cli"]

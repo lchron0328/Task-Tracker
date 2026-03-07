@@ -1,5 +1,5 @@
 import argparse
-import void
+from task_cli import void
 
 def main():
     # build main parser
@@ -9,39 +9,39 @@ def main():
     )
     
     # build subparser
-    subparsers = parser.add_subparsers(dest="command", help="可用的指令")
+    subparsers = parser.add_subparsers(dest="command", help="Available commands")
     # make sure user should input subparser
     subparsers.required = True 
 
     # add
-    parser_add = subparsers.add_parser("add", help="新增一個新任務")
-    parser_add.add_argument("description", type=str, help="任務的描述內容")
+    parser_add = subparsers.add_parser("add", help="Add a new task")
+    parser_add.add_argument("description", type=str, help="The description of the task")
 
     # update
-    parser_update = subparsers.add_parser("update", help="更新現有任務")
-    parser_update.add_argument("id", type=int, help="要更新的任務 ID")
-    parser_update.add_argument("description", type=str, help="新的任務描述內容")
+    parser_update = subparsers.add_parser("update", help="Update task")
+    parser_update.add_argument("id", type=int, help="ID which update task's")
+    parser_update.add_argument("description", type=str, help="New task's description")
 
     # delete
-    parser_delete = subparsers.add_parser("delete", help="刪除現有任務")
-    parser_delete.add_argument("id", type=int, help="要刪除的任務 ID")
+    parser_delete = subparsers.add_parser("delete", help="Delete task")
+    parser_delete.add_argument("id", type=int, help="ID which delete task's")
 
     # mark-in-progress
-    parser_mark_ip = subparsers.add_parser("mark-in-progress", help="將任務標記為進行中")
-    parser_mark_ip.add_argument("id", type=int, help="任務 ID")
+    parser_mark_ip = subparsers.add_parser("mark-in-progress", help="Mark the task as in-progress")
+    parser_mark_ip.add_argument("id", type=int, help="task ID")
 
     # mark-done
-    parser_mark_done = subparsers.add_parser("mark-done", help="將任務標記為已完成")
-    parser_mark_done.add_argument("id", type=int, help="任務 ID")
+    parser_mark_done = subparsers.add_parser("mark-done", help="Mark the task as done")
+    parser_mark_done.add_argument("id", type=int, help="task ID")
 
     # list
-    parser_list = subparsers.add_parser("list", help="列出所有任務")
+    parser_list = subparsers.add_parser("list", help="List all tasks")
     # Use `nargs="?"` to make `status` an optional parameter, and use `choices` to restrict input to specific strings.
     parser_list.add_argument(
         "status", 
         nargs="?", 
         choices=["done", "todo", "in-progress"], 
-        help="依照狀態過濾任務 (選填)"
+        help="Filter tasks by status (optional)"
     )
 
     # get patameter
