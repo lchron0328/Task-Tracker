@@ -31,8 +31,8 @@ If you want to download the source code to modify or test it locally, follow the
 __Clone the repository to your local machine__
 
 ```Bash
-git clone [https://github.com/YourGitHubUsername/YourRepositoryName.git](https://github.com/YourGitHubUsername/YourRepositoryName.git)
-cd YourRepositoryName
+git clone [https://github.com/lchron0328/Task-Tracker]
+cd Task-Tracker
 ```
 
 __Install in "Editable" mode__
